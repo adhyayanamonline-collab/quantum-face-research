@@ -1,30 +1,64 @@
 #include "v6.h"
+#include <emmintrin.h>
 
 static int clamp(int x,int n){return x<0?0:x>=n?n-1:x;}
 static int nearest(double x){return (int)nearbyint(x);}
 
-// Separable area resampling, with replicated right/bottom padding to stride 8.
+// The x/y overlap weights depend on grid dimensions only. Compute them once
+// per axis instead of using ceil, min and max inside every pixel loop.
+typedef struct {
+    int start[MAX_EDGE+1],first[MAX_EDGE];
+    float weight[16384+2*MAX_EDGE];
+} Axis;
+static void axis(Axis *a,int input,int out){
+    int k=0;
+    double step=(double)input/out;
+    for(int j=0;j<out;j++){
+        double x=j*step,y=(j+1)*step;
+        a->start[j]=k;
+        a->first[j]=(int)x;
+        for(int i=(int)x;i<ceil(y)&&i<input;i++)
+            a->weight[k++]=(float)((fmin(y,i+1)-fmax(x,i))/step);
+    }
+    a->start[out]=k;
+}
 static void area(const Byte *src,int w,int h,Byte *out,int W,int H,int stride){
-    double sx=(double)w/W,sy=(double)h/H;
-    float row[3*MAX_EDGE];
+    static Axis ax,ay;
+    if(w<1||h<1||w>16384||h>16384)fail("Unsupported input dimensions");
+    axis(&ax,w,W);axis(&ay,h,H);
+    float row[3*MAX_EDGE],horizontal[3*MAX_EDGE];
+    int last=-1;
     for(int y=0;y<H;y++){
-        double y0=y*sy,y1=(y+1)*sy;
         memset(row,0,sizeof row);
-        for(int iy=(int)y0;iy<ceil(y1)&&iy<h;iy++){
-            float wy=(float)((fmin(y1,iy+1)-fmax(y0,iy))/sy);
-            for(int x=0;x<W;x++){
-                double x0=x*sx,x1=(x+1)*sx;
-                float v[3]={0};
-                for(int ix=(int)x0;ix<ceil(x1)&&ix<w;ix++){
-                    float wx=(float)((fmin(x1,ix+1)-fmax(x0,ix))/sx);
-                    const Byte *p=src+((size_t)iy*w+ix)*3;
-                    for(int c=0;c<3;c++)v[c]+=p[c]*wx;
+        int iy=ay.first[y];
+        for(int ky=ay.start[y];ky<ay.start[y+1];ky++,iy++){
+            // A row straddling adjacent output bands can be reused exactly.
+            if(iy!=last){
+                const Byte *line=src+(size_t)iy*w*3;
+                for(int x=0;x<W;x++){
+                    float b=0,g=0,r=0;
+                    const Byte *p=line+ax.first[x]*3;
+                    for(int k=ax.start[x];k<ax.start[x+1];k++,p+=3){
+                        float a=ax.weight[k];
+                        b+=p[0]*a; g+=p[1]*a; r+=p[2]*a;
+                    }
+                    horizontal[3*x]=b;horizontal[3*x+1]=g;horizontal[3*x+2]=r;
                 }
-                for(int c=0;c<3;c++)row[3*x+c]+=v[c]*wy;
+                last=iy;
             }
+            float wy=ay.weight[ky];
+            for(int i=0;i<W*3;i++)row[i]+=horizontal[i]*wy;
         }
         Byte *d=out+y*stride*3;
-        for(int i=0;i<W*3;i++)d[i]=(Byte)nearest(row[i]);
+        int i=0;
+        for(;i+16<=W*3;i+=16){
+            __m128i a=_mm_cvtps_epi32(_mm_loadu_ps(row+i));
+            __m128i b=_mm_cvtps_epi32(_mm_loadu_ps(row+i+4));
+            __m128i c=_mm_cvtps_epi32(_mm_loadu_ps(row+i+8));
+            __m128i e=_mm_cvtps_epi32(_mm_loadu_ps(row+i+12));
+            _mm_storeu_si128((__m128i*)(d+i),_mm_packus_epi16(_mm_packs_epi32(a,b),_mm_packs_epi32(c,e)));
+        }
+        for(;i<W*3;i++)d[i]=(Byte)nearest(row[i]);
         for(int x=W;x<stride;x++)memcpy(d+x*3,d+(W-1)*3,3);
     }
     for(int y=H;y%8;y++)memcpy(out+y*stride*3,out+(H-1)*stride*3,stride*3);
@@ -98,14 +132,20 @@ static void one_scale(const Byte *bgr,int w,int h,int edge,float level,float cut
     double ratio=edge/fmax(w,h);
     r->w=nearest(fmax(1,w*ratio)); r->h=nearest(fmax(1,h*ratio));
     int pw=(r->w+7)&~7,ph=(r->h+7)&~7;
+    STAMP(ta);
     area(bgr,w,h,small,r->w,r->h,pw);
+    ELAPSED(stage_area,ta);
+    STAMP(tc);
     detect_heat(small,pw,ph,heat);
+    ELAPSED(stage_cnn,tc);
+    STAMP(tv);
     components(heat,pw/4,ph/4,level,r);
     for(int i=0;i<r->count;i++){
         r->box[i].scale=edge;
         patch(small,r->w,r->h,pw,r->box[i],patches+i*48*48*3);
     }
     verify_patches(patches,r,cut);
+    ELAPSED(stage_verify,tv);
     r->raw=r->count;
 }
 static int higher(const Box *a,const Box *b){

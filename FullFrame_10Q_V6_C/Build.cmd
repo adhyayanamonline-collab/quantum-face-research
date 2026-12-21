@@ -21,7 +21,7 @@ set "FLAGS=/nologo /std:c17 /W3 /O2 /MT /D_CRT_SECURE_NO_WARNINGS /Iinclude /Fo:
 cl.exe %FLAGS% src\train.c src\model.c /Fe:TrainV6.exe /link build\OpenCL.lib || exit /b 1
 if /I "%1"=="train" exit /b 0
 cl.exe %FLAGS% src\check.c src\cascade.c src\model.c src\image.c /Fe:CheckV6.exe /link build\OpenCL.lib ole32.lib windowscodecs.lib || exit /b 1
-cl.exe %FLAGS% src\main.c src\cascade.c src\model.c src\media.c src\image.c /Fe:V6.exe /link build\OpenCL.lib user32.lib gdi32.lib ole32.lib mf.lib mfplat.lib mfreadwrite.lib mfuuid.lib windowscodecs.lib || exit /b 1
+cl.exe %FLAGS% /DVIDEO_PROFILE src\main.c src\cascade.c src\model.c src\media.c src\image.c /Fe:V6.exe /link build\OpenCL.lib user32.lib gdi32.lib ole32.lib mf.lib mfplat.lib mfreadwrite.lib mfuuid.lib windowscodecs.lib || exit /b 1
 exit /b 0
 :missing
 echo Use an x64 MSVC developer prompt with Windows SDK, or run Setup-SDK.ps1 with VS 18 Build Tools.

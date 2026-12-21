@@ -1,0 +1,11 @@
+OpenCL GPU: gfx90c | custom CNN + simulated 10-qubit VQC
+V6 | mined head | multi-scale | Direct NV12 preview
+Windows Media Foundation 1920x1080 video
+Long edge 256  CNN 0.650  VQC 0.900
+Paced playback, skipping late frames
+Windows Media Foundation 1920x1080 video
+100 frames | CNN 3 | VQC passed 0
+200 frames | CNN 180 | VQC passed 43
+Source frames 521 | analyzed 240 | skipped 281 | video 8.667 s | elapsed 8.769 s | 0.99x
+Before suppression 309 | Frames 240 | CNN 240 | non-face 7 partial 93 full 140 | VQC passed 78 | 27.37 FPS
+ms per decoded frame (overlapped): decode 2.49  video resize 4.42 | ms per analyzed frame: pyramid 4.74  CNN 25.64  verify 3.23  preview 2.44

@@ -13,6 +13,7 @@
 static IMFSourceReader *reader;
 static IMFMediaSource *source;
 static int width,height,pitch,mirror,storage_h,initial_h,initial_w,left,top;
+static int nv12,hd,full_range;
 static Byte *pixels,*scaled;
 static HWND window;
 static int quit,show_all=1,change;
@@ -25,7 +26,14 @@ static void set_size(void){
     if(width<1||height<1||width>16384||height>16384)fail("Unsupported video size");
     UINT32 stride;
     if(FAILED(IMFMediaType_GetUINT32(type,&MF_MT_DEFAULT_STRIDE,&stride)))
-        stride=width*4;
+        stride=width*(nv12?1:4);
+    if(nv12){
+        UINT32 matrix=0,range=0;
+        IMFMediaType_GetUINT32(type,&MF_MT_YUV_MATRIX,&matrix);
+        IMFMediaType_GetUINT32(type,&MF_MT_VIDEO_NOMINAL_RANGE,&range);
+        hd=matrix!=MFVideoTransferMatrix_BT601;
+        full_range=range==MFNominalRange_0_255;
+    }
     pitch=(int)stride;
     // H.264 decoders may expose a padded 1088-row buffer for a 1080-row movie.
     // Respect the aperture, and preserve the initially negotiated display size
@@ -73,7 +81,7 @@ static void camera_reader(int camera,IMFAttributes *settings){
         if(match)break;
     }
 }
-void open_media(const wchar_t *file,int camera){
+void open_media(const wchar_t *file,int camera,int realtime){
     HR(CoInitializeEx(NULL,COINIT_MULTITHREADED));
     HR(MFStartup(MF_VERSION,MFSTARTUP_FULL));
     IMFAttributes *settings;
@@ -88,8 +96,22 @@ void open_media(const wchar_t *file,int camera){
     IMFMediaType *type;
     HR(MFCreateMediaType(&type));
     HR(IMFMediaType_SetGUID(type,&MF_MT_MAJOR_TYPE,&MFMediaType_Video));
-    HR(IMFMediaType_SetGUID(type,&MF_MT_SUBTYPE,&MFVideoFormat_RGB32));
-    HR(IMFSourceReader_SetCurrentMediaType(reader,VIDEO,NULL,type));
+    if(realtime&&file){
+        IMFMediaType *native=NULL;
+        if(SUCCEEDED(IMFSourceReader_GetNativeMediaType(reader,VIDEO,0,&native))){
+            UINT64 size=0;
+            IMFMediaType_GetUINT64(native,&MF_MT_FRAME_SIZE,&size);
+            IMFMediaType_Release(native);
+            if(size==(((UINT64)1920<<32)|1080) || size==(((UINT64)1920<<32)|1088)){
+                HR(IMFMediaType_SetGUID(type,&MF_MT_SUBTYPE,&MFVideoFormat_NV12));
+                nv12=SUCCEEDED(IMFSourceReader_SetCurrentMediaType(reader,VIDEO,NULL,type));
+            }
+        }
+    }
+    if(!nv12){
+        HR(IMFMediaType_SetGUID(type,&MF_MT_SUBTYPE,&MFVideoFormat_RGB32));
+        HR(IMFSourceReader_SetCurrentMediaType(reader,VIDEO,NULL,type));
+    }else puts("Direct NV12 preview");
     IMFMediaType_Release(type);
     set_size();
     scaled=malloc(960*960*3);
@@ -119,11 +141,50 @@ static Byte *resize_video(int *w,int *h){
     }
     return scaled;
 }
+// For an exact 2:1 downscale each output channel is the mean of four
+// input pixels. Round half ties to even, as in the generic bilinear path.
+static void half_video(const Byte *base,int stride){
+    for(int y=0;y<540;y++){
+        const Byte *a=base+2*y*stride,*b=a+stride;
+        Byte *d=scaled+y*960*3;
+        for(int x=0;x<960;x++,a+=8,b+=8,d+=3){
+            for(int c=0;c<3;c++){
+                unsigned s=a[c]+a[c+4]+b[c]+b[c+4];
+                d[c]=(Byte)((s+1+((s>>2)&1))>>2);
+            }
+        }
+    }
+}
+
+// For the 1080p paced preview, convert the native 2x2 luma/chroma
+// groups directly to 960x540. Full-frame analysis retains RGB32 decoding.
+static Byte clip8(int x){return (Byte)(x<0?0:x>255?255:x);}
+static void half_nv12(const Byte *base){
+    const Byte *uv=base+(size_t)pitch*storage_h+(top/2)*pitch+left;
+    const Byte *lum=base+top*pitch+left;
+    int cy=full_range?256:298,zero=full_range?0:64;
+    int rv=full_range?(hd?403:359):(hd?459:409);
+    int gu=full_range?(hd?48:88):(hd?55:100);
+    int gv=full_range?(hd?120:183):(hd?136:208);
+    int bu=full_range?(hd?475:454):(hd?541:516);
+    Byte *dst=scaled;
+    for(int y=0;y<540;y++,uv+=pitch,lum+=2*pitch){
+        for(int x=0;x<1920;x+=2){
+            int a=lum[x]+lum[x+1]+lum[x+pitch]+lum[x+pitch+1];
+            int l=(a-zero)*cy+512,u=uv[x]-128,v=uv[x+1]-128;
+            *dst++=clip8((l+4*bu*u)>>10);
+            *dst++=clip8((l-4*(gu*u+gv*v))>>10);
+            *dst++=clip8((l+4*rv*v)>>10);
+        }
+    }
+}
+static LONGLONG sample_time;
 Byte *next_frame(int *w,int *h){
+    STAMP(tread);
     IMFSample *sample=NULL;
     while(!sample){
         DWORD flags;
-        HR(IMFSourceReader_ReadSample(reader,VIDEO,0,NULL,&flags,NULL,&sample));
+        HR(IMFSourceReader_ReadSample(reader,VIDEO,0,NULL,&flags,&sample_time,&sample));
         if(flags&MF_SOURCE_READERF_ERROR)fail("Media read failed");
         if(flags&MF_SOURCE_READERF_ENDOFSTREAM)return NULL;
         if(flags&MF_SOURCE_READERF_CURRENTMEDIATYPECHANGED)set_size();
@@ -133,8 +194,19 @@ Byte *next_frame(int *w,int *h){
     BYTE *base;
     DWORD length;
     HR(IMFMediaBuffer_Lock(buf,&base,NULL,&length));
-    if(pitch==INT_MIN||abs(pitch)<(left+width)*4||(size_t)length<(size_t)abs(pitch)*storage_h)fail("Unexpected RGB32 buffer layout");
-    for(int y=0;y<height;y++){
+    if(nv12){
+        if(width!=1920||height!=1080||pitch<left+width||(top&1)||(left&1)||
+           length<(size_t)pitch*(storage_h+(storage_h+1)/2))
+            fail("Unexpected NV12 layout. Use --all-frames for RGB32 decoding.");
+    }else if(pitch==INT_MIN||abs(pitch)<(left+width)*4||(size_t)length<(size_t)abs(pitch)*storage_h)fail("Unexpected RGB32 buffer layout");
+    ELAPSED(stage_decode,tread);
+    STAMP(tresize);
+    int half=!mirror && width==1920 && height==1080;
+    if(half){
+        if(nv12)half_nv12(base);
+        else half_video(base+(size_t)(pitch<0?storage_h-1-top:top)*abs(pitch)+4*left,pitch);
+        *w=960;*h=540;
+    }else for(int y=0;y<height;y++){
         const Byte *src=base+(size_t)(pitch<0?storage_h-1-y-top:y+top)*abs(pitch)+4*left;
         Byte *dst=pixels+3*y*width;
         for(int x=0;x<width;x++){
@@ -145,9 +217,93 @@ Byte *next_frame(int *w,int *h){
     IMFMediaBuffer_Unlock(buf);
     IMFMediaBuffer_Release(buf);
     IMFSample_Release(sample);
-    if(!mirror)return resize_video(w,h);
-    *w=width; *h=height;
-    return pixels;
+    Byte *out=pixels;
+    if(half)out=scaled;
+    else if(!mirror)out=resize_video(w,h);
+    else {*w=width; *h=height;}
+    ELAPSED(stage_resize,tresize);
+    return out;
+}
+
+
+// Only the decoder thread touches the source reader while playback is active.
+// One pending frame is enough. In exhaustive mode wait for the consumer.
+// Paced mode can replace a pending frame, never the consumer's working copy.
+static CRITICAL_SECTION lock;
+static CONDITION_VARIABLE changed;
+static HANDLE worker,stop_event;
+static int ready,ended,stopping,paced,pending_w,pending_h;
+static unsigned decoded,pending_index,delivered;
+static double pending_time,last_time;
+static Byte pending[960*960*3],current[960*960*3];
+static DWORD WINAPI decode_loop(void *unused){
+    (void)unused;
+    HR(CoInitializeEx(NULL,COINIT_MULTITHREADED));
+    LONGLONG origin=0;
+    double start=0;
+    while(WaitForSingleObject(stop_event,0)!=WAIT_OBJECT_0){
+        int w,h;
+        Byte *frame=next_frame(&w,&h);
+        if(!frame)break;
+        if(!decoded){origin=sample_time;start=wall_time();}
+        double pts=(sample_time-origin)*1e-7;
+        decoded++;
+        if(paced){
+            double wait=pts-(wall_time()-start);
+            if(wait>.001 && WaitForSingleObject(stop_event,(DWORD)fmin(60000,wait*1000))==WAIT_OBJECT_0)break;
+        }
+        EnterCriticalSection(&lock);
+        while(ready&&!stopping&&(!paced||pending_index==1))
+            SleepConditionVariableCS(&changed,&lock,INFINITE);
+        if(stopping){LeaveCriticalSection(&lock);break;}
+        memcpy(pending,frame,(size_t)w*h*3);
+        pending_w=w;pending_h=h;pending_time=pts;pending_index=decoded;ready=1;
+        WakeConditionVariable(&changed);
+        LeaveCriticalSection(&lock);
+    }
+    EnterCriticalSection(&lock);
+    ended=1;
+    WakeConditionVariable(&changed);
+    LeaveCriticalSection(&lock);
+    CoUninitialize();
+    return 0;
+}
+void video_start(int realtime){
+    paced=realtime;
+    InitializeCriticalSection(&lock);
+    InitializeConditionVariable(&changed);
+    stop_event=CreateEventW(NULL,TRUE,FALSE,NULL);
+    if(!stop_event)fail("Cannot create video stop event");
+    worker=CreateThread(NULL,0,decode_loop,NULL,0,NULL);
+    if(!worker)fail("Cannot create video thread");
+}
+Byte *video_take(int *w,int *h){
+    EnterCriticalSection(&lock);
+    while(!ready&&!ended)SleepConditionVariableCS(&changed,&lock,INFINITE);
+    if(!ready){LeaveCriticalSection(&lock);return NULL;}
+    *w=pending_w;*h=pending_h;
+    delivered=pending_index;last_time=pending_time;
+    memcpy(current,pending,(size_t)(*w)*(*h)*3);
+    ready=0;
+    WakeConditionVariable(&changed);
+    LeaveCriticalSection(&lock);
+    return current;
+}
+void video_stop(int n,double elapsed){
+    SetEvent(stop_event);
+    EnterCriticalSection(&lock);
+    stopping=1;
+    WakeConditionVariable(&changed);
+    LeaveCriticalSection(&lock);
+    WaitForSingleObject(worker,INFINITE);
+    CloseHandle(worker);CloseHandle(stop_event);
+    DeleteCriticalSection(&lock);
+    if(decoded){
+        stage_decode*=n/(double)decoded;
+        stage_resize*=n/(double)decoded;
+    }
+    printf("Source frames %u | analyzed %d | skipped %u | video %.3f s | elapsed %.3f s | %.2fx\n",
+           delivered,n,delivered-(unsigned)n,last_time,elapsed,last_time/fmax(.0001,elapsed));
 }
 
 static LRESULT CALLBACK events(HWND hwnd,UINT msg,WPARAM key,LPARAM lp){
@@ -177,7 +333,7 @@ static void init_preview(int w,int h){
     int W=max(660,w),H=h*W/w+44;
     RECT size={0,0,W,H};
     AdjustWindowRect(&size,style,FALSE);
-    window=CreateWindowW(wc.lpszClassName,L"V6  |  Custom CNN + 10-qubit VQC  |  B boxes   +/- cutoff   Q exit",
+    window=CreateWindowW(wc.lpszClassName,paced?L"V6  |  Paced playback, late frames skipped  |  B boxes   +/- cutoff   Q exit":L"V6  |  Custom CNN + 10-qubit VQC  |  B boxes   +/- cutoff   Q exit",
         style,CW_USEDEFAULT,CW_USEDEFAULT,size.right-size.left,size.bottom-size.top,NULL,NULL,wc.hInstance,NULL);
     if(!window)fail("Cannot create preview");
     ShowWindow(window,SW_SHOW);

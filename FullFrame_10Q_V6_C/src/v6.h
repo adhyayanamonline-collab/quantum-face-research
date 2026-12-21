@@ -27,3 +27,13 @@ void predict(const Byte *bgr,int w,int h,int edge,int multi,float level,float cu
 void center_features(const Byte *data,int w,int h,int batch,float *out);
 void copy_head(float *dest);
 Byte *load_image(const wchar_t *path,int *width,int *height);
+
+double wall_time(void);
+extern double stage_decode, stage_resize, stage_area, stage_cnn, stage_verify;
+#ifdef VIDEO_PROFILE
+#define STAMP(x) double x=wall_time()
+#define ELAPSED(s,x) s+=wall_time()-x
+#else
+#define STAMP(x)
+#define ELAPSED(s,x)
+#endif

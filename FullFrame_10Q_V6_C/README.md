@@ -1,12 +1,18 @@
 # V6 - Custom CNN and simulated 10-qubit face verifier
 
+> **Archive note** · See the [setup guide](../SETUP.md) for dependencies and excluded files. Run descriptions and results below refer to the original local experiments.
+
 ## Start here
+
+Run **Build.cmd** first to create the Windows executables.
 
 This Windows x64 build uses C17, OpenCL C, Windows Media Foundation and Windows Imaging Component. The packaged executable uses the local GPU driver. No Python, PyTorch, OpenCV, external detector, segmentation decoder or recognition gallery is involved. Keep models/ and src/ beside V6.exe.
 
-Double-click **New-Delhi.cmd** for the local New Delhi video, **Webcam-AMD.cmd** for the camera, or drag a local video onto **Detect-Video.cmd**. From PowerShell in this folder, run
+Double-click **New-Delhi-Fast.cmd** for normal-speed playback of the local 60 FPS New Delhi video. **New-Delhi.cmd** analyzes every frame. Use **Webcam-AMD.cmd** for the camera or drag a local video onto **Detect-Video.cmd**. From PowerShell in this folder, run
 
 ~~~powershell
+.\New-Delhi-Fast.cmd
+.\New-Delhi.cmd
 .\Webcam-AMD.cmd
 .\Detect-Video.cmd "D:\videos\example.mp4"
 .\V6.exe --image "D:\images\example.png"
@@ -22,6 +28,13 @@ Double-click **New-Delhi.cmd** for the local New Delhi video, **Webcam-AMD.cmd**
 | Faster single pass | --single |
 | Original V5 detector weights with V6 multi-scale search | --base-head |
 | Reproduce V5 on saved video frames | --single --base-head --width 256 --detector 0.65 --threshold 0.90 |
+
+## Playback modes
+
+- **--realtime** follows source timestamps. If the GPU is busy, the next inference uses the most recent waiting frame. A box always belongs to the displayed frame. Brief appearances can be missed. For 1080p playback the decoder requests native NV12 and downsamples during color conversion. This path can produce slightly different colors and scores than RGB32. Other formats use the normal decoder path. The frame rate in the window counts analyzed frames per second. The terminal reports the source frames reached, skipped frames and playback speed on exit.
+- **--all-frames** is the default for V6.exe and New-Delhi.cmd. It decodes ahead while detection runs and waits for each frame to be processed. A JSON trace always selects this mode. Both modes use the same three scales, model weights and thresholds. The --frames limit refers to analyzed frames.
+- The optimized area resizer precomputes pixel overlaps and reuses horizontal rows. The 1920 x 1080 RGB32 decoder averages 2 x 2 pixels with ties rounded to even. The preview uses a separate decoding thread. Timings for decoding and detection overlap.
+- On this laptop, in a 70-frame New Delhi preview, exhaustive throughput rose from 11.44 to 31.38 FPS. In a separate paced test it processed 240 of 521 source frames in 8.77 s (0.99x playback, 27.37 analyzed FPS). A 310-frame headless comparison improved from 12.20 to 35.00 FPS and produced identical JSON hashes in every-frame mode (validation/new_delhi_compare.log). These are short hardware-specific checks. See validation/video_before.log, video_after.log and video_paced.log.
 
 ## Design
 
@@ -67,4 +80,4 @@ Multi-scale search recovered more matched faces. Mining reduced spurious proposa
 - **Build.cmd** builds V6.exe, TrainV6.exe and CheckV6.exe with the MSVC x64 compiler and Windows SDK. This machine has VS 18 Build Tools. If the temporary SDK files are missing use Setup-SDK.ps1 or an x64 developer prompt with the SDK configured. The bundled Khronos OpenCL headers retain their license notices.
 - **Prepare-Data.ps1** reads wider.npz and celeba.npz in the sibling FullFrame_10Q_V4 folder plus train.npz, val.npz, bg_val.npz and background.npy under FullFrame_10Q_V5. Parameters -V4 and -V5 can override those paths. Run TrainV6.exe in the V6 directory after preparing the data. The original packed inference model is included.
 - **pwsh -File .\Validate.ps1** checks V5 compatibility, scores all three sets of saved street frames, and runs the WIDER test. Use -SkipWider for street checks alone. Use -WiderRaw to specify a directory containing WIDER_val/images and wider_face_split/wider_face_val_bbx_gt.txt. The bundled results in validation/ include per-frame JSON, windows.csv, streets.csv and wider.csv.
-- The saved New Delhi run reached 18.21 FPS for V6 and 58.24 FPS for V5 compatibility mode. The GPU needs OpenCL 1.2 with workgroups of at least 256. Windows must support the chosen video codec. Webcam and video frame rates include capture and decoding. The saved-frame speed check in validation/speed.log excludes camera and video decoding.
+- The original, pre-optimization saved New Delhi run reached 18.21 FPS for V6 and 58.24 FPS for V5 compatibility mode. The GPU needs OpenCL 1.2 with workgroups of at least 256. Windows must support the chosen video codec. Webcam and video frame rates include capture and decoding. The saved-frame speed check in validation/speed.log excludes camera and video decoding.

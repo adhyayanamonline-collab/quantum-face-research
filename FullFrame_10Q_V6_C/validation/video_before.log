@@ -1,0 +1,6 @@
+OpenCL GPU: gfx90c | custom CNN + simulated 10-qubit VQC
+V6 | mined head | multi-scale | Windows Media Foundation 1920x1080 video
+Long edge 256  CNN 0.650  VQC 0.900
+Windows Media Foundation 1920x1080 video
+Before suppression 0 | Frames 70 | CNN 0 | non-face 0 partial 0 full 0 | VQC passed 0 | 11.44 FPS
+ms/frame decode 15.55  video resize 13.23  pyramid 31.29  CNN 25.01  verify 0.05  preview 2.27

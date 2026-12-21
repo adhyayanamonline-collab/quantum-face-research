@@ -1,0 +1,22 @@
+OpenCL GPU: gfx90c | custom CNN + simulated 10-qubit VQC
+V6 | mined head | multi-scale | Windows Media Foundation 1920x1080 video
+Long edge 256  CNN 0.650  VQC 0.900
+Windows Media Foundation 1920x1080 video
+100 frames | CNN 0 | VQC passed 0
+200 frames | CNN 19 | VQC passed 0
+300 frames | CNN 117 | VQC passed 9
+Before suppression 132 | Frames 310 | CNN 127 | non-face 1 partial 72 full 54 | VQC passed 9 | 12.20 FPS
+ms/frame decode 14.03  video resize 12.84  pyramid 30.57  CNN 23.09  verify 1.41  preview 0.00
+4920F3DC7A3B92865CF3BEC2D4D6ABFC2346238FD30BD2CA0FD6566E121C71EE
+OpenCL GPU: gfx90c | custom CNN + simulated 10-qubit VQC
+V6 | mined head | multi-scale | Windows Media Foundation 1920x1080 video
+Long edge 256  CNN 0.650  VQC 0.900
+Processing every video frame
+Windows Media Foundation 1920x1080 video
+100 frames | CNN 0 | VQC passed 0
+200 frames | CNN 19 | VQC passed 0
+300 frames | CNN 117 | VQC passed 9
+Source frames 310 | analyzed 310 | skipped 0 | video 5.150 s | elapsed 8.856 s | 0.58x
+Before suppression 132 | Frames 310 | CNN 127 | non-face 1 partial 72 full 54 | VQC passed 9 | 35.00 FPS
+ms per decoded frame (overlapped): decode 16.04  video resize 2.69 | ms per analyzed frame: pyramid 5.47  CNN 21.32  verify 1.32  preview 0.00
+4920F3DC7A3B92865CF3BEC2D4D6ABFC2346238FD30BD2CA0FD6566E121C71EE
