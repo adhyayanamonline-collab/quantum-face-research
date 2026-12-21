@@ -1,0 +1,9 @@
+* -text
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.pt binary
+*.pth binary
+*.pkl binary
+*.f32 binary
+*.npz binary

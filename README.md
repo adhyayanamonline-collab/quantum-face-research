@@ -1,2 +1,3 @@
-# quantum-face-research
-Hybrid quantum and classical face detection, segmentation and recognition. FullFrame V1–V6, simulated circuits, C/OpenCL, Jetson deployment and benchmark notes.
+# Quantum face research
+
+Versioned source, model weights and evaluation records for hybrid computer vision experiments.
