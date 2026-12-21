@@ -1,0 +1,62 @@
+{
+  "version": "ensemble-sface-16x32-v1-057a738c3e6b171a",
+  "known_people_per_split": 50,
+  "unknown_people_per_split": 50,
+  "gallery_images_per_person": 3,
+  "queries_per_person": 3,
+  "margin": 0.05,
+  "original": {
+    "calibration": {
+      "threshold": 0.9374973368644715,
+      "rank1": 18,
+      "correct_accepts": 0,
+      "wrong_identity": 0,
+      "known_rejected": 150,
+      "unknown_accepted": 0
+    },
+    "test": {
+      "threshold": 0.9374973368644715,
+      "rank1": 17,
+      "correct_accepts": 0,
+      "wrong_identity": 0,
+      "known_rejected": 150,
+      "unknown_accepted": 0
+    }
+  },
+  "three_circuit": {
+    "calibration": {
+      "threshold": 0.41139902591705324,
+      "rank1": 141,
+      "correct_accepts": 127,
+      "wrong_identity": 0,
+      "known_rejected": 23,
+      "unknown_accepted": 0
+    },
+    "test": {
+      "threshold": 0.41139902591705324,
+      "rank1": 148,
+      "correct_accepts": 141,
+      "wrong_identity": 0,
+      "known_rejected": 9,
+      "unknown_accepted": 0
+    }
+  },
+  "sface": {
+    "calibration": {
+      "threshold": 0.45756020069122316,
+      "rank1": 143,
+      "correct_accepts": 132,
+      "wrong_identity": 0,
+      "known_rejected": 18,
+      "unknown_accepted": 0
+    },
+    "test": {
+      "threshold": 0.45756020069122316,
+      "rank1": 149,
+      "correct_accepts": 145,
+      "wrong_identity": 0,
+      "known_rejected": 5,
+      "unknown_accepted": 0
+    }
+  }
+}
