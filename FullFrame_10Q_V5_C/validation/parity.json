@@ -1,0 +1,32 @@
+[
+  {
+    "city": "New_Delhi",
+    "frames": 120,
+    "proposals": 138,
+    "passed": 43,
+    "boxMismatch": 0,
+    "labelMismatch": 0,
+    "acceptMismatch": 0,
+    "maxScoreError": 8.941452941391148E-07
+  },
+  {
+    "city": "Bangalore",
+    "frames": 120,
+    "proposals": 72,
+    "passed": 2,
+    "boxMismatch": 0,
+    "labelMismatch": 0,
+    "acceptMismatch": 0,
+    "maxScoreError": 6.263414916718446E-07
+  },
+  {
+    "city": "Sydney",
+    "frames": 120,
+    "proposals": 17,
+    "passed": 0,
+    "boxMismatch": 0,
+    "labelMismatch": 0,
+    "acceptMismatch": 0,
+    "maxScoreError": 8.935880126959006E-07
+  }
+]
