@@ -1,0 +1,9 @@
+OpenCL GPU: gfx90c | custom CNN + simulated 10-qubit VQC
+OpenCL GPU: gfx90c | custom CNN + simulated 10-qubit VQC
+mode,images,gt,raw,boxes,matched,passed,matched_passes
+base_65,68,629,116,116,84,19,19
+base_55,68,629,252,252,91,36,31
+base_multi55,68,629,940,652,243,112,106
+mined_55,68,629,137,137,69,25,21
+mined_multi55,68,629,562,435,173,92,83
+mined_multi65,68,629,213,163,141,70,69

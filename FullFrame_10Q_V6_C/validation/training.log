@@ -1,0 +1,7 @@
+OpenCL GPU: gfx90c | custom CNN + simulated 10-qubit VQC
+Mined 1097/10240 backgrounds
+Mined 9712/13192 enlarged fragments
+Anchored 7168 training images from work/wider_images.npy
+Anchored 8192 training images from work/celeba_images.npy
+Positive anchors 90841. Checking held-out windows at 0.50
+Saved V6 center convolution (24 weights + bias)

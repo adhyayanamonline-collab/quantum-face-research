@@ -1,0 +1,8 @@
+OpenCL GPU: gfx90c | custom CNN + simulated 10-qubit VQC
+V6 | V5 head | single scale | Long edge 256  CNN 0.650  VQC 0.900
+100 frames | CNN 138 | VQC passed 43
+Before suppression 138 | Frames 120 | CNN 138 | non-face 12 partial 47 full 79 | VQC passed 43 | 58.24 FPS
+OpenCL GPU: gfx90c | custom CNN + simulated 10-qubit VQC
+V6 | mined head | multi-scale | Long edge 256  CNN 0.650  VQC 0.900
+100 frames | CNN 163 | VQC passed 69
+Before suppression 248 | Frames 120 | CNN 163 | non-face 20 partial 56 full 87 | VQC passed 69 | 18.21 FPS
