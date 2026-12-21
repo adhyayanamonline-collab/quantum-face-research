@@ -1,0 +1,36 @@
+{
+  "Sydney": {
+    "proposals": 17,
+    "passed": 8,
+    "rejected": 9,
+    "decoder_inputs": 8,
+    "frames": 120,
+    "mean_mask_fraction": 0.001203028549382716,
+    "frames_with_masks": 8,
+    "elapsed": 6.663748399936594
+  },
+  "Bangalore": {
+    "proposals": 72,
+    "passed": 38,
+    "rejected": 34,
+    "decoder_inputs": 38,
+    "frames": 120,
+    "mean_mask_fraction": 0.0024581082818930042,
+    "frames_with_masks": 30,
+    "elapsed": 6.52096520003397
+  },
+  "New_Delhi": {
+    "proposals": 138,
+    "passed": 96,
+    "rejected": 42,
+    "decoder_inputs": 96,
+    "frames": 120,
+    "mean_mask_fraction": 0.01056375385802469,
+    "frames_with_masks": 48,
+    "elapsed": 7.021516900043935
+  },
+  "hashes": {
+    "cnn.pt": "f1e2397f87f2118ab40ac32108313d02e9bf4296981847f220934a931d36ab86",
+    "gate.pt": "7d7562707b35f2395c4b41b3372e5ba3a3599d85701ab0bf5dfbeae4b05f7c89"
+  }
+}

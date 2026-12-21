@@ -1,0 +1,32 @@
+{
+  "face": {
+    "frames": 128,
+    "proposals": 138,
+    "passed": 127,
+    "decoder_inputs": 127,
+    "proposed_frames": 104,
+    "accepted_frames": 100,
+    "mask_frames": 100,
+    "mask_area": 0.07938702901204427,
+    "dice": 0.6795325582171091,
+    "iou": 0.5146151557509108,
+    "precision": 0.7341689024146077,
+    "recall": 0.6324649519814549
+  },
+  "background": {
+    "frames": 192,
+    "proposals": 16,
+    "passed": 7,
+    "decoder_inputs": 7,
+    "proposed_frames": 15,
+    "accepted_frames": 7,
+    "mask_frames": 7,
+    "mask_area": 0.0030076768663194445
+  },
+  "rejection_test": "pass",
+  "cut": 0.85,
+  "hashes": {
+    "cnn.pt": "f1e2397f87f2118ab40ac32108313d02e9bf4296981847f220934a931d36ab86",
+    "gate.pt": "7d7562707b35f2395c4b41b3372e5ba3a3599d85701ab0bf5dfbeae4b05f7c89"
+  }
+}
