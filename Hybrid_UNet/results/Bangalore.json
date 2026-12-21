@@ -1,0 +1,8 @@
+{
+  "city": "Bangalore",
+  "frames": 120,
+  "crops": 289,
+  "frames_with_mask": 96,
+  "model_crops_per_second": 398.7210023360982,
+  "sha256": "140048bc2595e2e75d217a0087093860ed5a740662bb6b136f746bcbd7434fde"
+}

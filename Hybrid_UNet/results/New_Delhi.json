@@ -1,0 +1,8 @@
+{
+  "city": "New_Delhi",
+  "frames": 120,
+  "crops": 442,
+  "frames_with_mask": 89,
+  "model_crops_per_second": 401.66463639050886,
+  "sha256": "140048bc2595e2e75d217a0087093860ed5a740662bb6b136f746bcbd7434fde"
+}
