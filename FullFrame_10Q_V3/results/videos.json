@@ -1,0 +1,21 @@
+{
+  "Sydney": {
+    "frames": 120,
+    "mean_mask_fraction": 0.0015095646862139918,
+    "frames_with_masks": 19,
+    "elapsed": 11.73376139998436
+  },
+  "Bangalore": {
+    "frames": 120,
+    "mean_mask_fraction": 0.0027204861111111115,
+    "frames_with_masks": 41,
+    "elapsed": 10.002394100069068
+  },
+  "New_Delhi": {
+    "frames": 120,
+    "mean_mask_fraction": 0.009089666923868313,
+    "frames_with_masks": 60,
+    "elapsed": 10.195608799927868
+  },
+  "model_sha256": "6843e1ae1e94cacdb6d94d20dea1f56b3e6637fca4c25b4bdac6f2591254d3f2"
+}

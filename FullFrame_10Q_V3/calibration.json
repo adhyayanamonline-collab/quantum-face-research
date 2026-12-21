@@ -1,0 +1,130 @@
+{
+  "selected": {
+    "cut": 0.6,
+    "dice": 0.6792206765728739,
+    "iou": 0.5142575027677209,
+    "precision": 0.754736037800476,
+    "recall": 0.6174422865518505,
+    "background_pixel_rate": 0.004170311821831597,
+    "background_frames_any": 25
+  },
+  "choices": [
+    {
+      "cut": 0.15,
+      "dice": 0.5757815552950372,
+      "iou": 0.40427896256765194,
+      "precision": 0.43614875990246466,
+      "recall": 0.8469237456800236,
+      "background_pixel_rate": 0.0536651611328125,
+      "background_frames_any": 93
+    },
+    {
+      "cut": 0.2,
+      "dice": 0.6055628308758099,
+      "iou": 0.4342704313139818,
+      "precision": 0.4803779437298764,
+      "recall": 0.818988496827826,
+      "background_pixel_rate": 0.0407621595594618,
+      "background_frames_any": 85
+    },
+    {
+      "cut": 0.25,
+      "dice": 0.6270898889452203,
+      "iou": 0.45675961149666205,
+      "precision": 0.5175697788582917,
+      "recall": 0.7954001681288125,
+      "background_pixel_rate": 0.03162341647677951,
+      "background_frames_any": 76
+    },
+    {
+      "cut": 0.3,
+      "dice": 0.6457079634077232,
+      "iou": 0.47678635476029174,
+      "precision": 0.5540770014511099,
+      "recall": 0.773651197378915,
+      "background_pixel_rate": 0.023609161376953125,
+      "background_frames_any": 64
+    },
+    {
+      "cut": 0.35,
+      "dice": 0.6585351973746609,
+      "iou": 0.49090754829039285,
+      "precision": 0.5879981707626903,
+      "recall": 0.7483025456426616,
+      "background_pixel_rate": 0.018568250868055556,
+      "background_frames_any": 60
+    },
+    {
+      "cut": 0.4,
+      "dice": 0.6703427123616482,
+      "iou": 0.5041469847860316,
+      "precision": 0.6253102045639721,
+      "recall": 0.7223647245633321,
+      "background_pixel_rate": 0.014388190375434028,
+      "background_frames_any": 50
+    },
+    {
+      "cut": 0.45,
+      "dice": 0.6759744280039791,
+      "iou": 0.5105448431671308,
+      "precision": 0.6551377736426582,
+      "recall": 0.6981800415292537,
+      "background_pixel_rate": 0.010878668891059028,
+      "background_frames_any": 41
+    },
+    {
+      "cut": 0.5,
+      "dice": 0.6802754800859965,
+      "iou": 0.515467788785439,
+      "precision": 0.6901538620786538,
+      "recall": 0.6706758921963802,
+      "background_pixel_rate": 0.008175743950737847,
+      "background_frames_any": 35
+    },
+    {
+      "cut": 0.55,
+      "dice": 0.6828214078173248,
+      "iou": 0.5183969826641599,
+      "precision": 0.7242804654011022,
+      "recall": 0.6458517448753045,
+      "background_pixel_rate": 0.005788167317708333,
+      "background_frames_any": 30
+    },
+    {
+      "cut": 0.6,
+      "dice": 0.6792206765728739,
+      "iou": 0.5142575027677209,
+      "precision": 0.754736037800476,
+      "recall": 0.6174422865518505,
+      "background_pixel_rate": 0.004170311821831597,
+      "background_frames_any": 25
+    },
+    {
+      "cut": 0.65,
+      "dice": 0.6669436445907034,
+      "iou": 0.5003116649077657,
+      "precision": 0.7800829476236757,
+      "recall": 0.5824657455506937,
+      "background_pixel_rate": 0.002838558620876736,
+      "background_frames_any": 17
+    },
+    {
+      "cut": 0.7,
+      "dice": 0.6560340472173936,
+      "iou": 0.48813293659643064,
+      "precision": 0.8117377806503565,
+      "recall": 0.5504494212488953,
+      "background_pixel_rate": 0.0015631781684027778,
+      "background_frames_any": 10
+    },
+    {
+      "cut": 0.75,
+      "dice": 0.6322625327738727,
+      "iou": 0.46226892801010105,
+      "precision": 0.8451032724999399,
+      "recall": 0.505061826856063,
+      "background_pixel_rate": 0.0008180406358506945,
+      "background_frames_any": 4
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "positive_windows": 128,
+  "background_windows": 192,
+  "v1_at_0.5": {
+    "dice": 0.6772146076717873,
+    "iou": 0.5119610570236439,
+    "precision": 0.7255718239231733,
+    "recall": 0.634900375317364,
+    "background_pixel_rate": 0.012040879991319444,
+    "background_frames_any": 77
+  },
+  "v2_at_0.5": {
+    "dice": 0.6810953225721462,
+    "iou": 0.5164098165914672,
+    "precision": 0.6938255523507562,
+    "recall": 0.6688238216138647,
+    "background_pixel_rate": 0.01174163818359375,
+    "background_frames_any": 76
+  },
+  "v2_calibrated": {
+    "dice": 0.6648455840726533,
+    "iou": 0.49795407642858835,
+    "precision": 0.7799968417043649,
+    "recall": 0.5793202892151451,
+    "background_pixel_rate": 0.005769941541883681,
+    "background_frames_any": 57
+  },
+  "v2_filtered": {
+    "dice": 0.6635187895561733,
+    "iou": 0.49646697938673445,
+    "precision": 0.7862334250096874,
+    "recall": 0.5739389005408986,
+    "background_pixel_rate": 0.004964616563585069,
+    "background_frames_any": 29
+  },
+  "muted_dice": 0.661857337251267,
+  "cut": 0.7
+}
