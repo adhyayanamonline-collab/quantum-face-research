@@ -1,0 +1,7 @@
+# Added to an isolated Python 3.8 environment sharing the existing CUDA stack.
+# Keep the Jetson's existing torch, OpenCV, NumPy 1.24.4 and sklearn 1.3.2.
+PennyLane==0.33.1
+PennyLane-Lightning==0.33.1
+autoray==0.6.7
+autograd==1.6.2
+rustworkx==0.13.2

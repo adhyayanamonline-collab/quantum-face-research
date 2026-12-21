@@ -1,0 +1,6 @@
+# Install with the existing project's PyTorch/OpenCV environment.
+pennylane==0.45.1
+scikit-learn==1.9.1
+numpy>=2.0
+opencv-python>=4.8,<5
+torch>=2.0
