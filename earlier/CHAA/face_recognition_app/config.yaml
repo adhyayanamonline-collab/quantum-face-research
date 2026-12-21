@@ -1,0 +1,28 @@
+# Face Recognition App Configuration (Zero Pretrained Models)
+# Uses your trained FaceNetCNN (+ optional VQC) for Detection & 128-D Identity Embeddings.
+
+camera:
+  webcam_index: 0
+  width: 800
+  height: 600
+
+paths:
+  # Paths relative to face_recognition_app/
+  facenet_weights: "../outputs/facenet_face_model_roi.pth"
+  face_detector: "models/face_detection_yunet_2023mar.onnx"
+  identity_weights: "models/facenet_identity.pth"   # Optional: trained via scripts/train_identity.py
+  vqc_weights: "../vqc_face_model_roi.pth"
+  pca_model: "../pca_detection_roi.pkl"
+  database_path: "data/face_db.pkl"
+  events_db_path: "data/events.db"
+
+gate:
+  classify_threshold: 0.50   # Stage 1 FaceNetCNN face probability threshold
+  yunet_score_threshold: 0.75 # Face proposal confidence; reduces overlapping sliding windows
+  face_detector_max_dim: 960
+  use_vqc: true              # Set true to also run trained 8-qubit VQC alongside FaceNetCNN
+
+recognition:
+  recognition_threshold: 0.85  # Cosine similarity threshold for CustomFaceEmbedder
+  block_threshold: 0.92        # Duplicate-enrollment guard
+  enroll_samples: 3            # Number of webcam captures per enrollment
