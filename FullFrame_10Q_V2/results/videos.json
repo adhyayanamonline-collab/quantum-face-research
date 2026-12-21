@@ -1,0 +1,39 @@
+{
+  "Sydney": {
+    "frames": 120,
+    "mean_mask_fraction_v1_v2": [
+      0.024690409593621405,
+      0.008494743441358024
+    ],
+    "frames_with_mask_v1_v2": [
+      120,
+      73
+    ],
+    "seconds": 9.679233599919826
+  },
+  "Bangalore": {
+    "frames": 120,
+    "mean_mask_fraction_v1_v2": [
+      0.05489771412037035,
+      0.009025591563786007
+    ],
+    "frames_with_mask_v1_v2": [
+      120,
+      91
+    ],
+    "seconds": 10.082533800043166
+  },
+  "New_Delhi": {
+    "frames": 120,
+    "mean_mask_fraction_v1_v2": [
+      0.042042968749999986,
+      0.013260802469135797
+    ],
+    "frames_with_mask_v1_v2": [
+      120,
+      110
+    ],
+    "seconds": 10.648379399906844
+  },
+  "model_sha256": "05cb4b481fcef57e7733bd1086c0ffcd8b9ab680ca32688961fd35dce7fb1151"
+}
