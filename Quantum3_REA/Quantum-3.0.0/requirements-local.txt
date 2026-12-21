@@ -1,0 +1,6 @@
+# Additional dependency required by the installed PennyLane import path.
+-r requirements-app.txt
+gast
+
+# Used to run the supplied logic tests.
+pytest

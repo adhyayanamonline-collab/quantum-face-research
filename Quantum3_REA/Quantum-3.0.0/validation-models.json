@@ -1,0 +1,27 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "recognizer": "src_v2.recognition_ensemble",
+  "classifier_loaded": true,
+  "gate_results": [
+    [
+      false,
+      0.2361016422510147
+    ],
+    [
+      false,
+      0.0009938267758116126
+    ]
+  ],
+  "embedding_shape": [
+    512
+  ],
+  "embedding_norms": [
+    0.9999999403953552,
+    1.0
+  ],
+  "synthetic_pair_cosine": 0.46318453550338745,
+  "checkpoint_missing_keys": [],
+  "checkpoint_unexpected_keys": [],
+  "enrolled_embeddings": 0,
+  "scope": "Synthetic component validation. No live recognition or identity accuracy evaluation."
+}
