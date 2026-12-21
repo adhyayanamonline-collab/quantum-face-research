@@ -1,0 +1,545 @@
+{
+  "train_ids": 1000,
+  "selection_ids": 100,
+  "calibration_ids": 100,
+  "test_ids": 400,
+  "panels": 4,
+  "known_probes": 600,
+  "unknown_probes": 600,
+  "margin": 0.05,
+  "models": {
+    "quantum": {
+      "epoch": 17,
+      "sha256": "89c30068cbb05c786122f47a1aa6c2f4c3e3ab369885e2d853c9cfd9ad578d11",
+      "parameters": 49200,
+      "offset_changes": [
+        0.34894007444381714,
+        0.4674655795097351,
+        0.6007132530212402
+      ],
+      "reloaded_cpu_gpu_max_abs": 9.313225746154785e-08,
+      "learned_angles_rad": {
+        "chain": [
+          -0.07514724135398865,
+          -0.23917032778263092,
+          -0.592989981174469,
+          -0.25668099522590637,
+          -0.11677173525094986,
+          -0.31052350997924805,
+          0.34248802065849304,
+          0.2035035938024521,
+          -0.6744178533554077,
+          0.6847546696662903,
+          -0.30815669894218445,
+          0.536017894744873,
+          0.5975175499916077,
+          -0.3198823034763336,
+          0.07355865836143494,
+          0.6859580278396606
+        ],
+        "ring": [
+          0.36814436316490173,
+          0.9084327816963196,
+          -0.7691295146942139,
+          -1.2804442644119263,
+          0.3489528000354767,
+          0.5383267998695374,
+          -0.31156283617019653,
+          0.07557555288076401,
+          -0.14577113091945648,
+          0.26646289229393005,
+          -0.18159551918506622,
+          -0.608437180519104,
+          0.6954202055931091,
+          0.33720457553863525,
+          -0.3788847029209137,
+          0.24639585614204407
+        ],
+        "star": [
+          0.32516640424728394,
+          -0.27769219875335693,
+          0.32294216752052307,
+          -0.050536319613456726,
+          -0.1168760284781456,
+          -0.2527516186237335,
+          -0.13127116858959198,
+          0.7276170253753662,
+          0.830879271030426,
+          0.24984362721443176,
+          0.4698054790496826,
+          1.726325511932373,
+          0.7157884836196899,
+          -0.8262214660644531,
+          -0.12890464067459106,
+          -0.19681952893733978
+        ]
+      }
+    },
+    "classical": {
+      "epoch": 14,
+      "sha256": "c120a90a5b230ce44ca4029bb7f9d22a074c50f14b5317faf668e8af45b407e6",
+      "parameters": 49200,
+      "offset_changes": [
+        0.9710256457328796,
+        1.1749211549758911,
+        1.3961894512176514
+      ]
+    }
+  },
+  "results": {
+    "sface": {
+      "threshold": 0.45756026029586794,
+      "calibration": {
+        "rank1": 143,
+        "accepted_correct": 132,
+        "rejected_known": 18,
+        "wrong_name": 0,
+        "accepted_unknown": 0
+      },
+      "original_panel": {
+        "rank1": 149,
+        "accepted_correct": 145,
+        "rejected_known": 5,
+        "wrong_name": 0,
+        "accepted_unknown": 0
+      },
+      "panels": [
+        {
+          "rank1": 149,
+          "accepted_correct": 145,
+          "rejected_known": 5,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        },
+        {
+          "rank1": 147,
+          "accepted_correct": 145,
+          "rejected_known": 5,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        },
+        {
+          "rank1": 146,
+          "accepted_correct": 141,
+          "rejected_known": 9,
+          "wrong_name": 0,
+          "accepted_unknown": 1
+        },
+        {
+          "rank1": 145,
+          "accepted_correct": 141,
+          "rejected_known": 9,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        }
+      ],
+      "combined": {
+        "rank1": 587,
+        "accepted_correct": 572,
+        "rejected_known": 28,
+        "wrong_name": 0,
+        "accepted_unknown": 1
+      },
+      "descriptive_test_curve_by_unknown_budget": {
+        "0": {
+          "rank1": 587,
+          "accepted_correct": 564,
+          "rejected_known": 36,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        },
+        "1": {
+          "rank1": 587,
+          "accepted_correct": 574,
+          "rejected_known": 26,
+          "wrong_name": 0,
+          "accepted_unknown": 1
+        },
+        "3": {
+          "rank1": 587,
+          "accepted_correct": 575,
+          "rejected_known": 25,
+          "wrong_name": 0,
+          "accepted_unknown": 3
+        },
+        "6": {
+          "rank1": 587,
+          "accepted_correct": 577,
+          "rejected_known": 23,
+          "wrong_name": 0,
+          "accepted_unknown": 6
+        }
+      },
+      "dimensions": 128
+    },
+    "quantum_hybrid": {
+      "threshold": 0.43565710306167604,
+      "calibration": {
+        "rank1": 143,
+        "accepted_correct": 137,
+        "rejected_known": 13,
+        "wrong_name": 0,
+        "accepted_unknown": 0
+      },
+      "original_panel": {
+        "rank1": 149,
+        "accepted_correct": 146,
+        "rejected_known": 4,
+        "wrong_name": 0,
+        "accepted_unknown": 1
+      },
+      "panels": [
+        {
+          "rank1": 149,
+          "accepted_correct": 146,
+          "rejected_known": 4,
+          "wrong_name": 0,
+          "accepted_unknown": 1
+        },
+        {
+          "rank1": 147,
+          "accepted_correct": 145,
+          "rejected_known": 5,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        },
+        {
+          "rank1": 146,
+          "accepted_correct": 142,
+          "rejected_known": 8,
+          "wrong_name": 0,
+          "accepted_unknown": 2
+        },
+        {
+          "rank1": 146,
+          "accepted_correct": 141,
+          "rejected_known": 9,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        }
+      ],
+      "combined": {
+        "rank1": 588,
+        "accepted_correct": 574,
+        "rejected_known": 26,
+        "wrong_name": 0,
+        "accepted_unknown": 3
+      },
+      "descriptive_test_curve_by_unknown_budget": {
+        "0": {
+          "rank1": 588,
+          "accepted_correct": 564,
+          "rejected_known": 36,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        },
+        "1": {
+          "rank1": 588,
+          "accepted_correct": 571,
+          "rejected_known": 29,
+          "wrong_name": 0,
+          "accepted_unknown": 1
+        },
+        "3": {
+          "rank1": 588,
+          "accepted_correct": 575,
+          "rejected_known": 25,
+          "wrong_name": 0,
+          "accepted_unknown": 3
+        },
+        "6": {
+          "rank1": 588,
+          "accepted_correct": 578,
+          "rejected_known": 22,
+          "wrong_name": 0,
+          "accepted_unknown": 6
+        }
+      },
+      "dimensions": 512
+    },
+    "quantum_head_only": {
+      "threshold": 0.5110539984703064,
+      "calibration": {
+        "rank1": 145,
+        "accepted_correct": 124,
+        "rejected_known": 26,
+        "wrong_name": 0,
+        "accepted_unknown": 0
+      },
+      "original_panel": {
+        "rank1": 147,
+        "accepted_correct": 134,
+        "rejected_known": 16,
+        "wrong_name": 0,
+        "accepted_unknown": 0
+      },
+      "panels": [
+        {
+          "rank1": 147,
+          "accepted_correct": 134,
+          "rejected_known": 16,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        },
+        {
+          "rank1": 147,
+          "accepted_correct": 128,
+          "rejected_known": 22,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        },
+        {
+          "rank1": 145,
+          "accepted_correct": 125,
+          "rejected_known": 25,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        },
+        {
+          "rank1": 146,
+          "accepted_correct": 124,
+          "rejected_known": 26,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        }
+      ],
+      "combined": {
+        "rank1": 585,
+        "accepted_correct": 511,
+        "rejected_known": 89,
+        "wrong_name": 0,
+        "accepted_unknown": 0
+      },
+      "descriptive_test_curve_by_unknown_budget": {
+        "0": {
+          "rank1": 585,
+          "accepted_correct": 521,
+          "rejected_known": 79,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        },
+        "1": {
+          "rank1": 585,
+          "accepted_correct": 521,
+          "rejected_known": 79,
+          "wrong_name": 0,
+          "accepted_unknown": 1
+        },
+        "3": {
+          "rank1": 585,
+          "accepted_correct": 532,
+          "rejected_known": 68,
+          "wrong_name": 0,
+          "accepted_unknown": 3
+        },
+        "6": {
+          "rank1": 585,
+          "accepted_correct": 559,
+          "rejected_known": 41,
+          "wrong_name": 0,
+          "accepted_unknown": 6
+        }
+      },
+      "dimensions": 384
+    },
+    "classical_hybrid": {
+      "threshold": 0.43072893142700197,
+      "calibration": {
+        "rank1": 143,
+        "accepted_correct": 138,
+        "rejected_known": 12,
+        "wrong_name": 0,
+        "accepted_unknown": 0
+      },
+      "original_panel": {
+        "rank1": 149,
+        "accepted_correct": 146,
+        "rejected_known": 4,
+        "wrong_name": 0,
+        "accepted_unknown": 1
+      },
+      "panels": [
+        {
+          "rank1": 149,
+          "accepted_correct": 146,
+          "rejected_known": 4,
+          "wrong_name": 0,
+          "accepted_unknown": 1
+        },
+        {
+          "rank1": 147,
+          "accepted_correct": 145,
+          "rejected_known": 5,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        },
+        {
+          "rank1": 146,
+          "accepted_correct": 142,
+          "rejected_known": 8,
+          "wrong_name": 0,
+          "accepted_unknown": 3
+        },
+        {
+          "rank1": 145,
+          "accepted_correct": 141,
+          "rejected_known": 9,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        }
+      ],
+      "combined": {
+        "rank1": 587,
+        "accepted_correct": 574,
+        "rejected_known": 26,
+        "wrong_name": 0,
+        "accepted_unknown": 4
+      },
+      "descriptive_test_curve_by_unknown_budget": {
+        "0": {
+          "rank1": 587,
+          "accepted_correct": 566,
+          "rejected_known": 34,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        },
+        "1": {
+          "rank1": 587,
+          "accepted_correct": 570,
+          "rejected_known": 30,
+          "wrong_name": 0,
+          "accepted_unknown": 1
+        },
+        "3": {
+          "rank1": 587,
+          "accepted_correct": 573,
+          "rejected_known": 27,
+          "wrong_name": 0,
+          "accepted_unknown": 3
+        },
+        "6": {
+          "rank1": 587,
+          "accepted_correct": 576,
+          "rejected_known": 24,
+          "wrong_name": 0,
+          "accepted_unknown": 6
+        }
+      },
+      "dimensions": 512
+    },
+    "classical_head_only": {
+      "threshold": 0.49947055101394655,
+      "calibration": {
+        "rank1": 143,
+        "accepted_correct": 130,
+        "rejected_known": 20,
+        "wrong_name": 0,
+        "accepted_unknown": 0
+      },
+      "original_panel": {
+        "rank1": 148,
+        "accepted_correct": 142,
+        "rejected_known": 8,
+        "wrong_name": 0,
+        "accepted_unknown": 1
+      },
+      "panels": [
+        {
+          "rank1": 148,
+          "accepted_correct": 142,
+          "rejected_known": 8,
+          "wrong_name": 0,
+          "accepted_unknown": 1
+        },
+        {
+          "rank1": 147,
+          "accepted_correct": 137,
+          "rejected_known": 13,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        },
+        {
+          "rank1": 146,
+          "accepted_correct": 133,
+          "rejected_known": 16,
+          "wrong_name": 1,
+          "accepted_unknown": 1
+        },
+        {
+          "rank1": 145,
+          "accepted_correct": 134,
+          "rejected_known": 16,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        }
+      ],
+      "combined": {
+        "rank1": 586,
+        "accepted_correct": 546,
+        "rejected_known": 53,
+        "wrong_name": 1,
+        "accepted_unknown": 2
+      },
+      "descriptive_test_curve_by_unknown_budget": {
+        "0": {
+          "rank1": 586,
+          "accepted_correct": 534,
+          "rejected_known": 66,
+          "wrong_name": 0,
+          "accepted_unknown": 0
+        },
+        "1": {
+          "rank1": 586,
+          "accepted_correct": 536,
+          "rejected_known": 64,
+          "wrong_name": 0,
+          "accepted_unknown": 1
+        },
+        "3": {
+          "rank1": 586,
+          "accepted_correct": 555,
+          "rejected_known": 44,
+          "wrong_name": 1,
+          "accepted_unknown": 3
+        },
+        "6": {
+          "rank1": 586,
+          "accepted_correct": 562,
+          "rejected_known": 37,
+          "wrong_name": 1,
+          "accepted_unknown": 6
+        }
+      },
+      "dimensions": 384
+    }
+  },
+  "paired_quantum_vs_sface": {
+    "rank1": {
+      "only_hybrid": 1,
+      "only_sface": 0,
+      "delta_pp": 0.16666666666666669,
+      "interval95_pp": [
+        0.0,
+        0.5
+      ]
+    },
+    "accepted_correct": {
+      "only_hybrid": 3,
+      "only_sface": 1,
+      "delta_pp": 0.33333333333333337,
+      "interval95_pp": [
+        -0.3333333333333333,
+        1.0
+      ]
+    },
+    "accepted_unknown": {
+      "only_hybrid": 2,
+      "only_sface": 0,
+      "delta_pp": 0.33333333333333337,
+      "interval95_pp": [
+        0.0,
+        0.8333333333333334
+      ]
+    }
+  }
+}

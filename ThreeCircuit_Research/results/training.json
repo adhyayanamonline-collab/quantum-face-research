@@ -1,0 +1,18 @@
+{
+  "gpu": "Advanced Micro Devices, Inc. gfx90c 3584.0 (PAL,HSAIL)",
+  "checks": {
+    "measurement_max_abs": 5.029390836019942e-07,
+    "adjoint_max_abs": 2.384185791015625e-06
+  },
+  "torch": "2.2.2+cpu",
+  "circuits": [
+    "chain",
+    "ring",
+    "star"
+  ],
+  "train_ids": 1000,
+  "dev_ids": 100,
+  "photos_each": 6,
+  "epochs": 18,
+  "seed": 1712
+}
